@@ -2,7 +2,11 @@ name: Build IPA
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 defaults:
   run:
@@ -57,3 +61,10 @@ jobs:
         with:
           name: DavinchiMotion-ipa
           path: DavinchiMotion/DavinchiMotion/DavinchiMotion.ipa
+
+      - name: Publish release with the IPA
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Davinchi Motion build ${{ github.run_number }}
+          files: DavinchiMotion/DavinchiMotion/DavinchiMotion.ipa
